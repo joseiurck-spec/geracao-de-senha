@@ -1,1 +1,0 @@
-# geracao-de-senha
