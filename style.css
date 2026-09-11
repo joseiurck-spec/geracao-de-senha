@@ -1,0 +1,438 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #000;
+    color: #fff;
+}
+
+.conteudo {
+    width: 100%;
+    max-width: 900px;
+
+    padding: 40px;
+
+    background: #050b12;
+
+    border: 1px solid #087dcc;
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 20px rgba(0, 132, 255, 0.25),
+        0 0 60px rgba(0, 132, 255, 0.08);
+}
+
+
+/* =========================
+   TÍTULO
+========================= */
+
+.conteudo-titulo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.conteudo-titulo img {
+    width: 55px;
+    margin-bottom: 15px;
+
+    filter: drop-shadow(0 0 10px #008cff);
+}
+
+.titulo-principal {
+    font-size: 32px;
+    margin-bottom: 10px;
+
+    color: #ffffff;
+}
+
+.titulo-secundario {
+    font-size: 15px;
+    font-weight: normal;
+
+    color: #7895b0;
+}
+
+
+/* =========================
+   ÁREA DA SENHA
+========================= */
+
+.conteudo-senha {
+    padding: 25px;
+    margin-bottom: 30px;
+
+    background: #02060b;
+
+    border: 1px solid #12496f;
+    border-radius: 15px;
+}
+
+.conteudo-senha label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #8aa8c2;
+    font-size: 14px;
+}
+
+#campo-senha {
+    width: 100%;
+    height: 55px;
+
+    padding: 0 15px;
+
+    background: #000;
+
+    border: 1px solid #086db0;
+    border-radius: 10px;
+
+    outline: none;
+
+    color: #00aaff;
+
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    box-shadow: inset 0 0 10px rgba(0, 140, 255, 0.08);
+}
+
+#campo-senha:focus {
+    border-color: #00aaff;
+
+    box-shadow:
+        0 0 15px rgba(0, 170, 255, 0.25);
+}
+
+
+/* =========================
+   BOTÃO GERAR
+========================= */
+
+#botao-gerar {
+    width: 100%;
+    height: 50px;
+
+    margin-top: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #0077cc;
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#botao-gerar:hover {
+    background: #0099ff;
+
+    box-shadow:
+        0 0 20px rgba(0, 153, 255, 0.5);
+
+    transform: translateY(-2px);
+}
+
+#botao-gerar:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================
+   PERSONALIZAÇÃO
+========================= */
+
+.parametro {
+    padding: 25px;
+
+    background: #02060b;
+
+    border: 1px solid #12496f;
+    border-radius: 15px;
+}
+
+.parametro-titulo {
+    margin-bottom: 25px;
+
+    font-size: 21px;
+
+    color: #ffffff;
+}
+
+.parametro-coluna__senha {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+/* =========================
+   BLOCOS
+========================= */
+
+.parametro-senha {
+    padding: 20px;
+
+    background: #050d16;
+
+    border: 1px solid #123b58;
+    border-radius: 12px;
+
+    transition: 0.3s;
+}
+
+.parametro-senha:hover {
+    border-color: #087dcc;
+
+    box-shadow:
+        0 0 15px rgba(0, 125, 204, 0.15);
+}
+
+.parametro-senha__titulo {
+    margin-bottom: 20px;
+
+    font-size: 15px;
+
+    color: #a9c4d9;
+}
+
+
+/* =========================
+   BOTÕES + E -
+========================= */
+
+.parametro-senha-botoes {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.parametro-senha__botao {
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #087dcc;
+    border-radius: 8px;
+
+    background: #020912;
+
+    color: #00aaff;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.parametro-senha__botao:hover {
+    background: #0077cc;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 0 15px rgba(0, 153, 255, 0.5);
+}
+
+.parametro-senha__texto {
+    font-size: 25px;
+    font-weight: bold;
+
+    color: #00aaff;
+
+    text-shadow:
+        0 0 10px rgba(0, 170, 255, 0.6);
+}
+
+
+/* =========================
+   CHECKBOXES
+========================= */
+
+.parametro-senha-checkbox {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+
+    color: #a9bfd2;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.checkbox {
+    width: 18px;
+    height: 18px;
+
+    accent-color: #008cff;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   BARRA DE FORÇA
+========================= */
+
+.barra {
+    width: 100%;
+    height: 8px;
+
+    margin-top: 15px;
+
+    background: #111c26;
+
+    border-radius: 10px;
+}
+
+.forca {
+    height: 8px;
+
+    width: 0%;
+
+    border-radius: 10px;
+
+    transition: 0.4s;
+}
+
+
+/* SENHA FRACA */
+
+.forca.fraca {
+    width: 33%;
+
+    background: #ff3333;
+
+    box-shadow:
+        0 0 10px rgba(255, 51, 51, 0.6);
+}
+
+
+/* SENHA MÉDIA */
+
+.forca.media {
+    width: 66%;
+
+    background: #ffaa00;
+
+    box-shadow:
+        0 0 10px rgba(255, 170, 0, 0.6);
+}
+
+
+/* SENHA FORTE */
+
+.forca.forte {
+    width: 100%;
+
+    background: #00aaff;
+
+    box-shadow:
+        0 0 15px rgba(0, 170, 255, 0.8);
+}
+
+
+/* =========================
+   TEXTOS DA FORÇA
+========================= */
+
+.parametro-senha-textos {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 8px;
+
+    color: #526b82;
+
+    font-size: 11px;
+}
+
+.entropia {
+    margin-top: 15px;
+
+    text-align: center;
+
+    color: #00aaff;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 750px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .conteudo {
+        padding: 25px 20px;
+    }
+
+    .titulo-principal {
+        font-size: 26px;
+    }
+
+    .parametro-coluna__senha {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .conteudo {
+        padding: 20px 15px;
+    }
+
+    .conteudo-senha,
+    .parametro {
+        padding: 18px;
+    }
+
+    .titulo-principal {
+        font-size: 23px;
+    }
+
+    .titulo-secundario {
+        font-size: 13px;
+    }
+
+    #campo-senha {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+}

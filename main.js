@@ -1,64 +1,274 @@
-// Localiza o campo onde a senha será exibida
 const campoSenha = document.querySelector("#campo-senha");
 
-// Localiza o número que mostra o tamanho da senha
-const numeroSenha = document.querySelector("#numero-senha");
+const botaoGerar = document.querySelector("#botao-gerar");
 
-// Conjuntos de caracteres
-const letrasMaiusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const letrasMinusculas = "abcdefghijklmnopqrstuvwxyz";
-const numeros = "0123456789";
-const simbolos = "#;+?!@%*&$";
+const botaoMenos = document.querySelector("#botao-menos");
+const botaoMais = document.querySelector("#botao-mais");
 
-// Todos os caracteres juntos (para preencher o restante da senha)
-const todosCaracteres = letrasMaiusculas + numeros + simbolos;
+const textoQuantidade = document.querySelector(
+    ".parametro-senha__texto"
+);
 
-// Tamanho inicial da senha
-let tamanhoSenha = 8;
 
-// Gera a primeira senha quando a página abrir
-geraSenha();
 
-// Função responsável por gerar a senha
-function geraSenha() {
+const checkboxMaiusculo = document.querySelector("#maiusculo");
+
+const checkboxMinusculo = document.querySelector("#minusculo");
+
+const checkboxNumero = document.querySelector("#numero");
+
+const checkboxSimbolo = document.querySelector("#simbolo");
+
+
+let quantidadeCaracteres = 12;
+
+const letrasMaiusculas =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+const letrasMinusculas =
+    "abcdefghijklmnopqrstuvwxyz";
+
+const numeros =
+    "0123456789";
+
+const simbolos =
+    "!@#$%&*?";
+
+
+function caractereAleatorio(caracteres) {
+
+    const indice =
+        Math.floor(Math.random() * caracteres.length);
+
+    return caracteres[indice];
+}
+
+function embaralharSenha(senha) {
+
+    const caracteres = senha.split("");
+
+    for (let i = caracteres.length - 1; i > 0; i--) {
+
+        const j =
+            Math.floor(Math.random() * (i + 1));
+
+        [caracteres[i], caracteres[j]] =
+            [caracteres[j], caracteres[i]];
+    }
+
+    return caracteres.join("");
+}
+
+
+function gerarSenha() {
+
+    let caracteresDisponiveis = "";
+
     let senha = "";
 
-    // 1. Pega um caractere de cada grupo
-    let letra = letrasMaiusculas[Math.floor(Math.random() * letrasMaiusculas.length)];
-    let numero = numeros[Math.floor(Math.random() * numeros.length)];
-    let simbolo = simbolos[Math.floor(Math.random() * simbolos.length)];
+    if (checkboxMaiusculo.checked) {
 
-    // 2. Coloca os 3 em um array e embaralha a ordem
-    let primeiros = [letra, numero, simbolo];
-    primeiros.sort(() => Math.random() - 0.5); // embaralha
+        caracteresDisponiveis += letrasMaiusculas;
 
-    // 3. Coloca os 3 primeiros caracteres
-    senha = primeiros.join("");
-
-    // 4. Preenche o restante com caracteres aleatórios de todos os grupos
-    for (let i = 3; i < tamanhoSenha; i++) {
-        let indice = Math.floor(Math.random() * todosCaracteres.length);
-        senha += todosCaracteres[indice];
+        // Pelo menos UMA maiúscula
+        senha += caractereAleatorio(
+            letrasMaiusculas
+        );
     }
 
-    // Exibe a senha no campo
+    if (checkboxMinusculo.checked) {
+
+        caracteresDisponiveis += letrasMinusculas;
+
+        // Pelo menos UMA minúscula
+        senha += caractereAleatorio(
+            letrasMinusculas
+        );
+    }
+
+    if (checkboxNumero.checked) {
+
+        caracteresDisponiveis += numeros;
+
+        // Pelo menos UM número
+        senha += caractereAleatorio(
+            numeros
+        );
+    }
+
+
+    if (checkboxSimbolo.checked) {
+
+        caracteresDisponiveis += simbolos;
+
+        // Pelo menos UM símbolo
+        senha += caractereAleatorio(
+            simbolos
+        );
+    }
+
+    if (caracteresDisponiveis === "") {
+
+        campoSenha.value = "";
+
+        return;
+    }
+
+
+
+    while (senha.length < quantidadeCaracteres) {
+
+        senha += caractereAleatorio(
+            caracteresDisponiveis
+        );
+    }
+
+    senha = embaralharSenha(senha);
+
     campoSenha.value = senha;
+
+    calcularForca(senha);
 }
 
-// Diminui o tamanho da senha (mínimo agora é 3)
-function diminuiTamanho() {
-    if (tamanhoSenha > 3) {
-        tamanhoSenha--;
+
+function calcularForca(senha) {
+
+    const forca =
+        document.querySelector(".forca");
+
+    const entropia =
+        document.querySelector(".entropia");
+
+
+    let tiposSelecionados = 0;
+
+
+    if (checkboxMaiusculo.checked) {
+        tiposSelecionados++;
     }
-    numeroSenha.textContent = tamanhoSenha;
-    geraSenha();
+
+    if (checkboxMinusculo.checked) {
+        tiposSelecionados++;
+    }
+
+    if (checkboxNumero.checked) {
+        tiposSelecionados++;
+    }
+
+    if (checkboxSimbolo.checked) {
+        tiposSelecionados++;
+    }
+
+
+    const tamanho = senha.length;
+
+
+    const pontos =
+        tamanho + (tiposSelecionados * 5);
+
+
+    // Remove classes anteriores
+
+    forca.classList.remove(
+        "fraca",
+        "media",
+        "forte"
+    );
+
+    if (pontos < 20) {
+
+        forca.classList.add("fraca");
+
+        entropia.textContent =
+            "Senha fraca";
+    }
+
+    else if (pontos < 35) {
+
+        forca.classList.add("media");
+
+        entropia.textContent =
+            "Senha média";
+    }
+
+
+
+    else {
+
+        forca.classList.add("forte");
+
+        entropia.textContent =
+            "Senha forte";
+    }
 }
 
-// Aumenta o tamanho da senha
-function aumentaTamanho() {
-    if (tamanhoSenha < 20) {
-        tamanhoSenha++;
+
+botaoMenos.addEventListener(
+    "click",
+    function () {
+
+        if (quantidadeCaracteres > 8) {
+
+            quantidadeCaracteres--;
+
+            textoQuantidade.textContent =
+                quantidadeCaracteres;
+
+            gerarSenha();
+        }
+
     }
-    numeroSenha.textContent = tamanhoSenha;
-    geraSenha();
-}
+);
+
+
+
+botaoMais.addEventListener(
+    "click",
+    function () {
+
+        if (quantidadeCaracteres < 30) {
+
+            quantidadeCaracteres++;
+
+            textoQuantidade.textContent =
+                quantidadeCaracteres;
+
+            gerarSenha();
+        }
+
+    }
+);
+
+botaoGerar.addEventListener(
+    "click",
+    function () {
+
+        gerarSenha();
+
+    }
+);
+
+
+
+checkboxMaiusculo.addEventListener(
+    "change",
+    gerarSenha
+);
+
+checkboxMinusculo.addEventListener(
+    "change",
+    gerarSenha
+);
+
+checkboxNumero.addEventListener(
+    "change",
+    gerarSenha
+);
+
+checkboxSimbolo.addEventListener(
+    "change",
+    gerarSenha
+);
+
+gerarSenha();
+
