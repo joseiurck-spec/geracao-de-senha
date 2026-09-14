@@ -20,7 +20,7 @@ const checkboxNumero = document.querySelector("#numero");
 const checkboxSimbolo = document.querySelector("#simbolo");
 
 
-let quantidadeCaracteres = 12;
+let quantidadeCaracteres = 8;
 
 const letrasMaiusculas =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
